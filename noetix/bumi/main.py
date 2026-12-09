@@ -181,6 +181,12 @@ class BumiDeviceBundle:
             self._plugins.append(camera_plugin)
             print("[bundle] CameraPlugin loaded")
 
+        if plugins_cfg.get("ambient_light", {}).get("enabled", False):
+            from ambient_light import AmbientLightPlugin
+            self._plugins.append(AmbientLightPlugin(
+                plugins_cfg["ambient_light"], namespace, executor))
+            print("[bundle] AmbientLightPlugin loaded")
+
         if plugins_cfg.get("visual_odometry", {}).get("enabled", False):
             if camera_plugin is None:
                 print("[bundle] VisualOdometryPlugin needs plugins.camera.enabled; skipped")

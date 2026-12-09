@@ -50,6 +50,10 @@ plugins:
     #   systemctl disable --now noetix-video-capture.service
     # Set false only when official App video transfer must retain the camera.
     disable_vendor_capture_service: true
+  # 环境亮度检测：订阅头部相机彩色 JPEG，输出平均亮度（0-255）、归一化等级
+  # （0-100）与明暗档位，并以 data/json 主题 1Hz 推送。只读，不控制相机或灯。
+  ambient_light:
+    enabled: true
   # 只读 RGB-D 视觉里程计（RTAB-Map rgbd_odometry，在 bundle 进程内运行）。
   # 内置 IMU 只辅助旋转初值；无惯性位移积分/EKF，不参与运动控制；
   # 停止本卡片只回收它自己的估计子进程和私有话题，不影响相机/媒体/动作卡。
